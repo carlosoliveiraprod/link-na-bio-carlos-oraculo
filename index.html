@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Carlos Oráculo — Agendar consulta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,26 +28,7 @@
     --shadow:0 18px 40px rgba(0,0,0,.35);
     --radius:18px;
   }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#EEE5D7;
-      --bg-deep:#E7DCC8;
-      --surface:#FBF7EE;
-      --surface-2:#F3EBDB;
-      --purple:#513B65;
-      --purple-soft:#513B65;
-      --gold:#8F713C;
-      --gold-soft:#8F713C;
-      --ink:#19151F;
-      --ink-dim:#3E3547;
-      --ink-mute:#6F6670;
-      --line:rgba(25,21,31,.14);
-      --line-gold:rgba(143,113,60,.5);
-      --btn-ink:#FBF7EE;
-      --shadow:0 18px 40px rgba(81,59,101,.14);
-    }
-  }
-  *{box-sizing:border-box}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -56,7 +37,8 @@
   body{
     margin:0;
     background:
-      radial-gradient(900px 480px at 50% -120px, rgba(81,59,101,.5), transparent 65%),
+      radial-gradient(900px 480px at 50% -120px, rgba(81,59,101,.26), transparent 68%),
+      radial-gradient(720px 380px at 50% 112%, rgba(178,147,89,.06), transparent 70%),
       linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
     color:var(--ink);
     font-family:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -64,10 +46,7 @@
     line-height:1.55;
     padding-bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   }
-  @media (prefers-color-scheme: light){
-    body{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%)}
-  }
-  button, [role="button"], a.btn, a.chip{min-height:48px}
+    button, [role="button"], a.btn, a.chip{min-height:48px}
   a{color:inherit}
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
   .col{max-width:680px;margin:0 auto}
@@ -93,8 +72,7 @@
     border:1px solid var(--line-gold);color:var(--gold-soft);
     border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:500;letter-spacing:.04em;
   }
-  @media (prefers-color-scheme: light){ .pillars li{color:var(--gold)} }
-  .hours{
+    .hours{
     margin:16px auto 0;font-size:.92rem;color:var(--ink-mute);
     display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;
   }
@@ -102,8 +80,7 @@
   .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
   .hero-price{margin:14px auto 0;font-size:.95rem;color:var(--ink-mute)}
   .hero-price b{color:var(--gold-soft);font-weight:600;font-size:1.05rem}
-  @media (prefers-color-scheme: light){ .hero-price b{color:var(--gold)} }
-  .btn{
+    .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
     text-decoration:none;font-weight:600;font-size:1rem;border-radius:999px;
     padding:13px 26px;border:1px solid transparent;cursor:pointer;
@@ -113,8 +90,7 @@
   .btn:active{transform:scale(.98)}
   .btn-gold{background:var(--gold);color:#19151F}
   .btn-gold:hover{background:var(--gold-soft)}
-  @media (prefers-color-scheme: light){ .btn-gold{color:#FBF7EE} }
-  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+    .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--line-gold)}
   .btn svg{width:19px;height:19px;flex:none}
 
@@ -137,8 +113,7 @@
   }
   .funnel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
   .funnel-step-label{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft)}
-  @media (prefers-color-scheme: light){ .funnel-step-label{color:var(--gold)} }
-  .progress{display:flex;gap:6px;flex:1;max-width:180px}
+    .progress{display:flex;gap:6px;flex:1;max-width:180px}
   .progress i{flex:1;height:4px;border-radius:99px;background:var(--line);display:block}
   .progress i.on{background:var(--gold)}
   .funnel h3{
@@ -155,15 +130,13 @@
     display:flex;gap:12px;align-items:flex-start;
     transition:border-color .15s ease, background .15s ease;
   }
-  @media (prefers-color-scheme: light){ .opt{background:#fff} }
-  .opt:hover{border-color:var(--line-gold)}
+    .opt:hover{border-color:var(--line-gold)}
   .opt[aria-checked="true"]{border-color:var(--gold);background:rgba(178,147,89,.1)}
   .opt .o-ico{
     width:38px;height:38px;flex:none;border-radius:11px;
     background:rgba(81,59,101,.35);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);
   }
-  @media (prefers-color-scheme: light){ .opt .o-ico{background:rgba(81,59,101,.1);color:var(--purple)} }
-  .opt .o-ico svg{width:20px;height:20px}
+    .opt .o-ico svg{width:20px;height:20px}
   .opt b{display:block;font-weight:600;font-size:1rem;line-height:1.25}
   .opt small{display:block;color:var(--ink-mute);font-size:.86rem;margin-top:2px;font-weight:300}
   .funnel-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
@@ -180,11 +153,9 @@
     display:inline-block;border:1px solid var(--line-gold);color:var(--gold-soft);
     border-radius:999px;padding:5px 13px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
   }
-  @media (prefers-color-scheme: light){ .result-badge{color:var(--gold)} }
-  .result h3{font-size:2rem;margin:12px 0 2px}
+    .result h3{font-size:2rem;margin:12px 0 2px}
   .result .r-meta{color:var(--gold-soft);font-weight:500;margin:0 0 10px}
-  @media (prefers-color-scheme: light){ .result .r-meta{color:var(--gold)} }
-  .result .r-desc{color:var(--ink-dim);margin:0 0 8px}
+    .result .r-desc{color:var(--ink-dim);margin:0 0 8px}
   .result .r-why{
     border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;
     color:var(--ink-mute);font-size:.93rem;
@@ -204,10 +175,8 @@
   }
   .card:hover{border-color:var(--line-gold)}
   .card.featured{border-color:var(--line-gold);background:linear-gradient(180deg, rgba(81,59,101,.4), var(--surface) 70%)}
-  @media (prefers-color-scheme: light){ .card.featured{background:linear-gradient(180deg, rgba(81,59,101,.08), var(--surface) 70%)} }
-  .card .c-tag{font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 8px}
-  @media (prefers-color-scheme: light){ .card .c-tag{color:var(--gold)} }
-  .card h3{font-family:"Cormorant Garamond", Georgia, serif;font-size:1.55rem;font-weight:600;margin:0;line-height:1.1}
+    .card .c-tag{font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 8px}
+    .card h3{font-family:"Cormorant Garamond", Georgia, serif;font-size:1.55rem;font-weight:600;margin:0;line-height:1.1}
   .card .c-desc{color:var(--ink-dim);font-size:.95rem;margin:8px 0 14px;flex:1}
   .card ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
   .card ul li{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;color:var(--ink-dim)}
@@ -255,8 +224,7 @@
     width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--line-gold);
     color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.95rem;
   }
-  @media (prefers-color-scheme: light){ .step .n{color:var(--gold)} }
-  .step b{display:block;font-weight:600;margin-bottom:2px}
+    .step b{display:block;font-weight:600;margin-bottom:2px}
   .step p{margin:0;color:var(--ink-dim);font-size:.92rem}
 
   /* ---------- Contato / redes ---------- */
@@ -297,6 +265,53 @@
     .sticky-inner .s-txt b{font-size:.84rem}
     .sticky-inner .btn{padding:11px 16px;font-size:.92rem}
   }
+
+  /* ---------- Refinos visuais (tema escuro, CTAs, foco, responsivo) ---------- */
+  a:focus-visible, button:focus-visible, [role="radio"]:focus-visible{
+    outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;
+  }
+  .btn{box-shadow:0 1px 0 rgba(0,0,0,.2)}
+  .btn-gold{
+    background:linear-gradient(180deg, var(--gold-soft), var(--gold));
+    box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .btn-gold:hover{
+    background:linear-gradient(180deg, var(--gold-soft), var(--gold));
+    transform:translateY(-1px);
+    box-shadow:0 14px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .btn-gold:active{transform:translateY(0) scale(.98)}
+  .btn-ghost{background:rgba(238,229,215,.03)}
+  .btn-ghost:hover{background:rgba(238,229,215,.07); border-color:var(--line-gold)}
+  .btn .arr{font-weight:700; transition:transform .2s ease}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn:disabled, .btn[disabled]{opacity:.45; cursor:not-allowed; transform:none !important; box-shadow:none}
+  .btn-next{min-height:48px; padding:12px 22px; white-space:nowrap}
+  .funnel-nav .nav-spacer{flex:1}
+  .opt{position:relative; min-height:52px}
+  .opt[aria-checked="true"]{
+    border-color:var(--gold); border-width:2px; padding:14px 15px;
+    background:rgba(178,147,89,.14);
+    box-shadow:0 0 0 1px var(--gold), 0 8px 22px rgba(0,0,0,.28);
+  }
+  .opt[aria-checked="true"] .o-ico{background:var(--gold); color:#19151F}
+  .opt[aria-checked="true"]::after{
+    content:"\2713"; position:absolute; top:10px; right:12px;
+    width:22px; height:22px; border-radius:50%; background:var(--gold); color:#19151F;
+    font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .card{box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .card:hover{transform:translateY(-2px); box-shadow:0 16px 32px rgba(0,0,0,.3)}
+  .card .btn{justify-content:center}
+  .result-actions .btn-gold{box-shadow:0 12px 26px rgba(0,0,0,.4)}
+  @media (max-width:560px){
+    .funnel{padding:22px 16px 20px}
+    .hero-cta .btn{flex:1 1 100%}
+    .funnel-nav{flex-wrap:wrap}
+    .funnel-nav .btn-next{flex:1 1 100%; justify-content:center}
+    .result-actions .btn{flex:1 1 100%}
+    section{padding:36px 0 4px}
+  }
 </style>
 </head>
 <body>
@@ -322,13 +337,13 @@
     <div class="hero-cta">
       <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        Agendar no WhatsApp
+        Agendar no WhatsApp <span class="arr" aria-hidden="true">→</span>
       </a>
       <a class="btn btn-ghost" href="#funil">
         Descobrir minha leitura
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
       </a>
-      <a class="btn btn-ghost" href="#modalidades">Ver modalidades</a>
+      <a class="btn btn-ghost" href="#modalidades">Ver modalidades <span class="arr" aria-hidden="true">↓</span></a>
     </div>
     <p class="hero-price">Leituras a partir de <b>R$ 97</b> · sem formulário, direto na conversa</p>
   </header>
@@ -352,8 +367,9 @@
           <div class="options" id="optionsBox" role="radiogroup" aria-label="Escolha uma opção"></div>
           <div class="funnel-nav">
             <button type="button" class="link-btn" id="backBtn" hidden>← Voltar</button>
-            <span></span>
+            <span class="nav-spacer"></span>
             <button type="button" class="link-btn" id="restartBtn" hidden>Recomeçar</button>
+            <button type="button" class="btn btn-gold btn-next" id="nextBtn" disabled>Continuar <span class="arr" aria-hidden="true">→</span></button>
           </div>
         </div>
 
@@ -366,7 +382,7 @@
           <div class="result-actions">
             <a class="btn btn-gold" id="rCta" href="#" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-              Agendar esta leitura
+              Agendar esta leitura <span class="arr" aria-hidden="true">→</span>
             </a>
             <button type="button" class="btn btn-ghost" id="againBtn">Refazer as perguntas</button>
           </div>
@@ -398,7 +414,7 @@
         <p>Sou <strong>Carlos Oliveira — o Carlos Oráculo</strong>. Leio Tarot de Waite e Lenormand há cerca de oito anos, e foi dessa prática que nasceu o meu jeito de trabalhar: cartomancia com fundamento, espiritualidade com responsabilidade e interpretação com método.</p>
         <p>Minha outra formação é o <strong>design de marcas</strong>. É dela que vem o meu cuidado com símbolo, narrativa e estrutura — a mesma atenção que uso para construir uma identidade, uso para ler uma tiragem: contexto antes de conclusão, e nada de frase pronta.</p>
         <p>Aqui, a leitura não promete certeza nem decide por você. Ela organiza a pergunta, mostra tendências e pontos cegos, e devolve a escolha para as suas mãos — com mais clareza do que quando você chegou.</p>
-        <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Quero agendar com o Carlos</a>
+        <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Quero agendar com o Carlos <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -491,7 +507,7 @@
       <b>Pronto para a sua leitura?</b>
       <span>Ter–Sex, 10h–16h · a partir de R$ 97</span>
     </div>
-    <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta</a>
+    <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -558,7 +574,7 @@
         '<span class="val">' + m.preco + '</span><span class="per">' + m.per + "</span></div>" +
       '<a class="btn btn-gold" target="_blank" rel="noopener" href="' +
         waLink("Olá, Carlos! Vim pelo link na bio e quero agendar: " + m.nome + " (" + (m.from ? "a partir de " : "") + m.preco + m.per + "). Pode me passar os próximos horários?") +
-        '">Quero esta</a>';
+        '">Quero esta <span class="arr" aria-hidden="true">→</span></a>';
     grid.appendChild(card);
   });
 
@@ -617,6 +633,16 @@
   var stepHint = document.getElementById("stepHint");
   var backBtn = document.getElementById("backBtn");
   var restartBtn = document.getElementById("restartBtn");
+  var nextBtn = document.getElementById("nextBtn");
+
+  function updateNext(){
+    var s = STEPS[step];
+    var chosen = !!state[s.key];
+    nextBtn.disabled = !chosen;
+    nextBtn.innerHTML = step < 2
+      ? 'Continuar <span class="arr" aria-hidden="true">\u2192</span>'
+      : 'Ver minha indica\u00e7\u00e3o <span class="arr" aria-hidden="true">\u2197</span>';
+  }
 
   function renderStep(){
     var s = STEPS[step];
@@ -640,13 +666,11 @@
         var all = optionsBox.querySelectorAll(".opt");
         for(var j=0;j<all.length;j++){ all[j].setAttribute("aria-checked","false"); }
         b.setAttribute("aria-checked","true");
-        setTimeout(function(){
-          if(step < 2){ step++; renderStep(); }
-          else { showResult(); }
-        }, 220);
+        updateNext();
       });
       optionsBox.appendChild(b);
     });
+    updateNext();
   }
 
   function recommend(){
@@ -686,7 +710,7 @@
     );
     stepsBox.style.display = "none";
     resultBox.classList.add("show");
-    document.getElementById("funil").scrollIntoView({behavior:"smooth", block:"start"});
+    document.getElementById("funil").scrollIntoView({behavior:(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block:"start"});
   }
 
   function resetFunnel(){
@@ -698,6 +722,11 @@
   }
 
   backBtn.addEventListener("click", function(){ if(step > 0){ step--; renderStep(); } });
+  nextBtn.addEventListener("click", function(){
+    if(nextBtn.disabled) return;
+    if(step < 2){ step++; renderStep(); }
+    else { showResult(); }
+  });
   restartBtn.addEventListener("click", resetFunnel);
   document.getElementById("againBtn").addEventListener("click", resetFunnel);
 
