@@ -772,6 +772,203 @@
     html.reveal-init .reveal{opacity:1;transform:none}
     .hero-proof .hp-fade{transition:none}
   }
+
+  /* ---------- Refinamento cristalino: presença, vidro e fluidez ---------- */
+  :root{
+    --glass:rgba(39,33,43,.58);
+    --glass-strong:rgba(47,39,51,.72);
+    --glass-line:rgba(238,229,215,.18);
+    --glass-gold:rgba(205,178,126,.42);
+    --parallax-y:0px;
+  }
+  html,body{overflow-x:clip}
+  body::after{
+    content:"";position:fixed;inset:-12% -8%;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(112deg,transparent 0 39%,rgba(205,178,126,.055) 40%,transparent 42%),
+      linear-gradient(64deg,transparent 0 58%,rgba(107,84,132,.10) 59%,transparent 61%),
+      linear-gradient(148deg,transparent 0 72%,rgba(238,229,215,.035) 73%,transparent 75%),
+      conic-gradient(from 218deg at 82% 12%,transparent 0deg,rgba(107,84,132,.13) 34deg,transparent 72deg,rgba(178,147,89,.07) 112deg,transparent 158deg);
+    transform:translate3d(0,var(--parallax-y),0);
+    will-change:transform;
+  }
+  .wrap{max-width:1120px}
+  header#topo{position:relative;isolation:isolate;overflow:visible;padding:42px 0 46px}
+  header#topo::before,header#topo::after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    clip-path:polygon(50% 0,88% 24%,100% 68%,62% 100%,14% 82%,0 34%);
+    filter:blur(7px);
+  }
+  header#topo::before{
+    width:min(620px,72vw);aspect-ratio:1;right:-210px;top:-190px;
+    background:conic-gradient(from 205deg,transparent,rgba(107,84,132,.19),rgba(205,178,126,.08),transparent 68%);
+  }
+  header#topo::after{
+    width:min(460px,58vw);aspect-ratio:1;left:-240px;bottom:-250px;
+    background:conic-gradient(from 24deg,transparent,rgba(81,59,101,.24),rgba(205,178,126,.08),transparent 66%);
+  }
+  .hero-grid{position:relative;z-index:1}
+  .modality-list{max-width:860px;margin-inline:auto}
+  .recommender-intro{max-width:860px;margin-inline:auto}
+  @media (min-width:760px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) 360px;gap:54px}
+    .hero-photo{width:360px}
+  }
+  @media (min-width:1020px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) 420px;gap:64px}
+    .hero-photo{width:420px}
+  }
+  .hero-photo{isolation:isolate}
+  .hero-photo::before{
+    content:"";position:absolute;inset:-13px -13px 13px 13px;z-index:-1;
+    border:1px solid rgba(205,178,126,.38);
+    border-radius:999px 999px 30px 30px;
+    background:linear-gradient(155deg,rgba(238,229,215,.10),rgba(107,84,132,.08) 44%,transparent 72%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 72px rgba(107,84,132,.28);
+  }
+  .hero-photo img{
+    width:100%;border-radius:999px 999px 26px 26px;position:relative;z-index:1;
+    border-color:rgba(205,178,126,.58);
+    box-shadow:0 34px 78px rgba(0,0,0,.54),0 0 0 1px rgba(238,229,215,.08),0 0 92px rgba(107,84,132,.48);
+  }
+  .hero-photo::after{
+    z-index:2;border-radius:999px 999px 26px 26px;
+    background:
+      linear-gradient(112deg,rgba(255,255,255,.13),transparent 28%,transparent 68%,rgba(205,178,126,.10)),
+      linear-gradient(200deg,rgba(107,84,132,.20),transparent 42%,rgba(18,14,23,.30) 100%);
+  }
+  .hero-symbol{filter:drop-shadow(0 0 7px rgba(205,178,126,.28))}
+
+  /* Redes sociais como doca de vidro na primeira tela */
+  .hero-socials{
+    display:flex;align-items:center;gap:7px;width:fit-content;max-width:100%;
+    margin-top:18px;padding:7px;border:1px solid var(--glass-line);border-radius:999px;
+    background:linear-gradient(135deg,rgba(238,229,215,.10),rgba(81,59,101,.20) 52%,rgba(238,229,215,.04));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 36px rgba(0,0,0,.24);
+    backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  }
+  .hero-socials a{
+    width:44px;height:44px;min-height:44px;flex:none;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--ink-dim);
+    border:1px solid rgba(238,229,215,.10);background:rgba(18,14,23,.24);text-decoration:none;
+    transition:transform .22s ease,color .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+  }
+  .hero-socials a svg{width:20px;height:20px}
+  .hero-socials a:hover,.hero-socials a:focus-visible{
+    color:var(--gold-soft);border-color:var(--glass-gold);background:rgba(205,178,126,.10);
+    transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28),0 0 18px rgba(205,178,126,.12);
+  }
+  .hero-socials a:active{transform:translateY(0) scale(.96)}
+
+  /* Superfícies de vidro e respiro generoso */
+  .modality,.testimonial,.method .m-item,.step,.funnel,.contact-box,.ethics,.diff-item{
+    background:linear-gradient(150deg,rgba(238,229,215,.075),rgba(81,59,101,.20) 42%,rgba(39,33,43,.62) 78%);
+    border-color:var(--glass-line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 18px 42px rgba(0,0,0,.28);
+    backdrop-filter:blur(14px) saturate(1.18);-webkit-backdrop-filter:blur(14px) saturate(1.18);
+  }
+  .modality{border-radius:22px}
+  .modality[open]{background:linear-gradient(150deg,rgba(238,229,215,.09),rgba(81,59,101,.24) 42%,rgba(47,39,51,.76) 80%)}
+  .modality summary{min-height:82px;padding:22px 26px;gap:18px}
+  .modality-body{padding:8px 26px 30px}
+  .modality-body .c-desc{margin:20px 0 18px;line-height:1.68}
+  .modality-body ul{gap:12px;margin-bottom:24px}
+  .modality-body li{line-height:1.5}
+  .testimonials{gap:20px}
+  .testimonial{border-radius:24px;padding:36px 34px 28px;overflow:hidden}
+  .testimonial p{line-height:1.72}
+  .testimonial figcaption{margin-top:22px;padding-top:16px}
+  .method{gap:18px}
+  .method .m-item{border-radius:22px;padding:30px 28px;overflow:hidden;position:relative}
+  .method p{line-height:1.68}
+  .steps{gap:18px}
+  .step{border-radius:22px;padding:28px;overflow:hidden;position:relative}
+  .step p{line-height:1.65}
+  .diff{gap:18px}
+  .diff-item{border:1px solid var(--glass-line);border-left:2px solid var(--line-gold);border-radius:20px;padding:26px 24px}
+  .diff-item p{line-height:1.68}
+  .ethics{border-radius:22px;padding:30px 32px}
+  .ethics p{line-height:1.68}
+  .funnel{border-radius:26px;padding:36px 34px 32px;overflow:hidden;position:relative}
+  .opt{padding:19px 20px;border-radius:18px;background:rgba(18,14,23,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .contact-box{border-radius:28px;padding:40px 36px;overflow:hidden;position:relative}
+  .chip{
+    background:linear-gradient(135deg,rgba(238,229,215,.09),rgba(81,59,101,.18));
+    border-color:var(--glass-line);padding:12px 20px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .btn-ghost{
+    background:linear-gradient(135deg,rgba(238,229,215,.08),rgba(81,59,101,.16));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+
+  /* Reflexo prismático discreto atravessando o vidro no hover */
+  .testimonial::after,.method .m-item::after,.step::after,.funnel::after,.contact-box::after{
+    content:"";position:absolute;inset:-20% -35%;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,244,214,.10) 48%,rgba(167,155,172,.08) 53%,transparent 64%);
+    transform:translateX(-55%);transition:transform .85s ease,opacity .35s ease;
+  }
+  .testimonial:hover::after,.method .m-item:hover::after,.step:hover::after,.funnel:hover::after,.contact-box:hover::after{
+    opacity:1;transform:translateX(55%);
+  }
+
+  /* Revelação bidirecional confortável */
+  html.reveal-init .reveal{
+    opacity:0;transform:translateY(22px) scale(.992);
+    transition:opacity .72s ease,transform .72s cubic-bezier(.22,.61,.36,1),border-color .22s ease,box-shadow .22s ease;
+  }
+  html.reveal-init .reveal.in{opacity:1;transform:none}
+  html.reveal-init .modality.in:hover,html.reveal-init .testimonial.in:hover,
+  html.reveal-init .method .m-item.in:hover,html.reveal-init .step.in:hover{transform:translateY(-3px)}
+
+  @media (prefers-reduced-motion: no-preference){
+    header#topo::before{animation:crystalDrift 18s ease-in-out infinite alternate}
+    header#topo::after{animation:crystalDrift 22s ease-in-out -8s infinite alternate-reverse}
+    .hero-symbol{animation:symbolBreath 5.5s ease-in-out 2.1s infinite}
+    .hero-copy > *:nth-child(11){animation-delay:1.15s}
+    @keyframes crystalDrift{
+      from{transform:translate3d(0,0,0) rotate(0deg)}
+      to{transform:translate3d(-18px,24px,0) rotate(5deg)}
+    }
+    @keyframes symbolBreath{
+      0%,100%{filter:drop-shadow(0 0 5px rgba(205,178,126,.20))}
+      50%{filter:drop-shadow(0 0 13px rgba(205,178,126,.42))}
+    }
+  }
+
+  @media (max-width:759px){
+    header#topo{padding:22px 0 34px}
+    .hero-grid{grid-template-columns:168px minmax(0,1fr);column-gap:17px;row-gap:11px}
+    .hero-photo{width:168px}
+    .hero-photo::before{inset:-8px -8px 8px 8px;border-radius:999px 999px 22px 22px}
+    .hero-photo img,.hero-photo::after{border-radius:999px 999px 20px 20px}
+    header#topo .name{font-size:2.12rem}
+    .hero-lead{grid-column:1 / -1;margin-top:2px;font-size:1.02rem;line-height:1.45}
+    .hero-brief,header#topo .signature,.hero-actions,.hero-socials,.hero-proof,.hero-meta,.hero-recommender{grid-column:1 / -1}
+    .hero-socials{margin-top:0;justify-self:start}
+    .hero-proof{margin-top:16px}
+    .modality summary{padding:19px 20px}
+    .modality-body{padding:6px 20px 26px}
+    .testimonial{padding:32px 27px 25px}
+    .method .m-item,.step{padding:26px 24px}
+    .diff-item{padding:24px 22px}
+    .ethics{padding:26px 24px}
+    .funnel{padding:30px 22px 26px}
+    .contact-box{padding:34px 24px}
+  }
+  @media (max-width:370px){
+    .hero-grid{grid-template-columns:152px minmax(0,1fr);column-gap:14px}
+    .hero-photo{width:152px}
+    header#topo .name{font-size:1.96rem}
+    .hero-socials{gap:4px;padding:6px}
+    .hero-socials a{width:44px;height:44px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    body::after{transform:none}
+    html.reveal-init .reveal{opacity:1;transform:none}
+  }
+
 </style>
 </head>
 <body>
@@ -814,6 +1011,13 @@
             <a class="btn btn-ghost" href="#como-funciona">Conhecer o trabalho <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
+        <nav class="hero-socials" aria-label="Redes sociais de Carlos Oráculo">
+          <a href="https://www.instagram.com/carlos.oraculo" target="_blank" rel="noopener" aria-label="Instagram de Carlos Oráculo" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@carlosoraculo" target="_blank" rel="noopener" aria-label="TikTok de Carlos Oráculo" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCSLnVxdQJfKjopSOvzltKPQ" target="_blank" rel="noopener" aria-label="YouTube de Carlos Oráculo" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a>
+          <a href="https://www.facebook.com/carlosoraculo" target="_blank" rel="noopener" aria-label="Facebook de Carlos Oráculo" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+          <a href="https://wa.me/5521966761022" target="_blank" rel="noopener" aria-label="WhatsApp de Carlos Oráculo" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+        </nav>
         <div class="hero-proof" id="heroProof">
           <blockquote>
             <span class="hp-fade" id="hpFade">
@@ -1043,6 +1247,10 @@
           <a class="chip" href="https://www.youtube.com/channel/UCSLnVxdQJfKjopSOvzltKPQ" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
             YouTube
+          </a>
+          <a class="chip" href="https://www.facebook.com/carlosoraculo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+            Facebook
           </a>
           <a class="chip" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20fiquei%20com%20uma%20d%C3%BAvida%20sobre%20as%20leituras." target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
@@ -1459,18 +1667,41 @@
     start();
   }
 
-  /* ----- Fade ao rolar (IntersectionObserver) ----- */
+  /* ----- Parallax contido e saída suave da primeira tela ----- */
+  if(!reduce){
+    var hero = document.getElementById("topo");
+    var heroGrid = hero ? hero.querySelector(".hero-grid") : null;
+    var ticking = false;
+    function updateParallax(){
+      var y = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.setProperty("--parallax-y", Math.min(y * .035, 44).toFixed(1) + "px");
+      if(hero && heroGrid){
+        var progress = Math.max(0, Math.min(y / Math.max(hero.offsetHeight, 1), 1));
+        heroGrid.style.opacity = String(1 - progress * .16);
+        heroGrid.style.transform = "translate3d(0," + (progress * 12).toFixed(1) + "px,0)";
+      }
+      ticking = false;
+    }
+    function requestParallax(){
+      if(!ticking){ ticking = true; window.requestAnimationFrame(updateParallax); }
+    }
+    window.addEventListener("scroll", requestParallax, {passive:true});
+    window.addEventListener("resize", requestParallax);
+    updateParallax();
+  }
+
+  /* ----- Entrada e saída ao rolar (IntersectionObserver bidirecional) ----- */
+  document.querySelectorAll(".modality,.diff-item,.method .m-item,.step,.recommender-intro,.contact-box,.sec-sub").forEach(function(el){
+    el.classList.add("reveal");
+  });
   var items = document.querySelectorAll(".reveal");
   if(reduce || !("IntersectionObserver" in window) || !items.length) return;
   document.documentElement.classList.add("reveal-init");
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if(en.isIntersecting){
-        en.target.classList.add("in");
-        io.unobserve(en.target);
-      }
+      en.target.classList.toggle("in", en.isIntersecting);
     });
-  }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  }, {threshold:.08, rootMargin:"-4% 0px -6% 0px"});
   items.forEach(function(el){ io.observe(el); });
 })();
 </script>
