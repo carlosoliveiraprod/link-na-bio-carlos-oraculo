@@ -328,9 +328,15 @@
   }
   .topnav-inner{
     max-width:1060px; margin:0 auto; padding:0 12px;
-    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none;
+    display:flex; gap:2px; align-items:center;
   }
-  .topnav-inner::-webkit-scrollbar{display:none}
+  .topnav-brand{display:none}
+  .nav-toggle{display:none}
+  .topnav-links{
+    display:flex; gap:2px; align-items:center; flex:1; min-width:0;
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .topnav-links::-webkit-scrollbar{display:none}
   .topnav a{
     flex:none; display:inline-flex; align-items:center; min-height:44px;
     padding:10px 12px; text-decoration:none; font-size:.9rem; font-weight:500;
@@ -338,6 +344,37 @@
   }
   .topnav a:hover{color:var(--ink); border-bottom-color:var(--line-gold)}
   .topnav a.cta{color:var(--gold-soft); font-weight:600}
+  @media (max-width:720px){
+    .topnav-inner{padding:0 8px 0 12px; gap:8px; overflow:visible}
+    .topnav-brand{
+      display:inline-flex; align-items:center; min-height:44px;
+      font-family:"Cormorant Garamond",Georgia,serif; font-size:1.1rem; font-weight:600;
+      color:var(--ink); text-decoration:none; white-space:nowrap;
+    }
+    .topnav-brand em{font-style:normal; color:var(--gold-soft); margin-left:.18em}
+    .topnav a.cta{margin-left:auto; padding:10px 8px}
+    .nav-toggle{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:44px; height:44px; flex:none; padding:0;
+      background:transparent; border:1px solid var(--line); border-radius:10px;
+      color:var(--ink); cursor:pointer;
+    }
+    .nav-toggle:hover{border-color:var(--line-gold)}
+    .nav-toggle-icon{display:flex; flex-direction:column; gap:5px; width:20px}
+    .nav-toggle-icon span{display:block; height:2px; background:currentColor; border-radius:2px; transition:transform .2s ease, opacity .2s ease}
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2){opacity:0}
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .topnav-links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:var(--bg-deep); border-bottom:1px solid var(--line);
+      padding:6px 12px 12px; overflow:visible;
+    }
+    .topnav.open .topnav-links{display:flex}
+    .topnav-links a{min-height:48px; padding:12px 8px; border-bottom:1px solid var(--line)}
+    .topnav-links a:last-child{border-bottom:none}
+  }
   section{scroll-margin-top:64px}
   .eyebrow{
     margin:0 0 12px; font-size:.8rem; font-weight:600; letter-spacing:.18em;
@@ -386,14 +423,18 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <nav class="topnav" aria-label="Navegação principal">
   <div class="topnav-inner">
-    <a href="#topo">Início</a>
-    <a href="#funil">Descobrir</a>
-    <a href="#modalidades">Modalidades</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#metodo">Método</a>
-    <a href="#ecossistema">Projetos</a>
-    <a href="#contato">Contato</a>
+    <a class="topnav-brand" href="#topo">Carlos <em>Oráculo</em></a>
+    <div class="topnav-links" id="topnav-links">
+      <a href="#topo">Início</a>
+      <a href="#funil">Descobrir</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#metodo">Método</a>
+      <a href="#ecossistema">Projetos</a>
+      <a href="#contato">Contato</a>
+    </div>
     <a class="cta" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar ↗</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav-links" aria-label="Abrir menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
 </nav>
 
@@ -855,6 +896,31 @@
   });
   restartBtn.addEventListener("click", resetFunnel);
   document.getElementById("againBtn").addEventListener("click", resetFunnel);
+
+  /* ---------- Menu móvel (hambúrguer) ---------- */
+  var topnav = document.querySelector(".topnav");
+  var navToggle = document.querySelector(".nav-toggle");
+  var navLinks = document.getElementById("topnav-links");
+  function setMenu(open){
+    topnav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  }
+  navToggle.addEventListener("click", function(){
+    setMenu(navToggle.getAttribute("aria-expanded") !== "true");
+  });
+  navLinks.addEventListener("click", function(e){
+    if(e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && topnav.classList.contains("open")){
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener("click", function(e){
+    if(topnav.classList.contains("open") && !topnav.contains(e.target)) setMenu(false);
+  });
 
   renderStep();
 })();
