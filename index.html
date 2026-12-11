@@ -637,6 +637,141 @@
     .modality[open] .modality-body{animation:modalityIn .38s ease backwards}
     @keyframes modalityIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
   }
+
+  /* ---------- Modernização: profundidade, prova social, microinterações ---------- */
+  body{
+    background:
+      radial-gradient(980px 520px at 82% -140px, rgba(107,84,132,.30), transparent 66%),
+      radial-gradient(900px 480px at 12% -80px, rgba(81,59,101,.30), transparent 68%),
+      radial-gradient(760px 420px at 50% 38%, rgba(81,59,101,.13), transparent 70%),
+      radial-gradient(720px 380px at 50% 112%, rgba(178,147,89,.07), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  main.wrap{position:relative;z-index:1}
+
+  /* Retrato com mais presença e luz violeta */
+  @media (min-width:760px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) 340px;gap:52px}
+    .hero-photo img{width:min(340px,80vw)}
+  }
+  .hero-photo{position:relative}
+  .hero-photo img{
+    filter:saturate(1.06) contrast(1.03);
+    box-shadow:0 30px 64px rgba(0,0,0,.5),0 0 0 1px rgba(178,147,89,.25),0 0 72px rgba(107,84,132,.45);
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    background:linear-gradient(200deg,rgba(107,84,132,.22),transparent 42%,rgba(18,14,23,.28) 100%);
+  }
+  @media (max-width:759px){
+    .hero-grid{grid-template-columns:128px minmax(0,1fr)}
+    .hero-photo img{width:128px}
+    .hero-photo::after{border-radius:16px}
+    header#topo .name{font-size:2.2rem}
+    .hero-brief,header#topo .signature,.hero-actions,.hero-proof,.hero-meta,.hero-recommender{grid-column:1 / -1}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero-copy > *:nth-child(10){animation-delay:1.04s}
+  }
+
+  /* Linha de prova rotativa abaixo dos botões */
+  .hero-proof{margin:20px 0 0;max-width:560px}
+  .hero-proof blockquote{
+    margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--line-gold);
+    min-height:3.4em;display:flex;flex-direction:column;justify-content:center;
+  }
+  .hero-proof .hp-quote{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:1.22rem;line-height:1.35;color:var(--ink);
+  }
+  .hero-proof .hp-who{
+    margin-top:5px;font-size:.78rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gold-soft);
+  }
+  .hero-proof .hp-fade{transition:opacity .45s ease,transform .45s ease}
+  .hero-proof .hp-out{opacity:0;transform:translateY(6px)}
+  .hp-dots{display:flex;gap:2px;margin:4px 0 0 10px}
+  .hp-dots button{
+    width:44px;height:44px;min-height:44px;padding:0;background:none;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hp-dots button i{
+    width:7px;height:7px;border-radius:50%;background:rgba(238,229,215,.28);display:block;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .hp-dots button[aria-current="true"] i{background:var(--gold);transform:scale(1.35)}
+  .hp-dots button:focus-visible{outline:2px solid var(--gold);outline-offset:-8px;border-radius:50%}
+
+  /* Divisórias com o símbolo Eixo e Limiar */
+  .divider .div-symbol{width:17px;height:23px;flex:none;opacity:.9}
+
+  /* Depoimentos */
+  .testimonials{display:grid;gap:14px;align-items:start}
+  @media (min-width:760px){.testimonials{grid-template-columns:1fr 1fr}}
+  .testimonial{
+    margin:0;position:relative;
+    background:linear-gradient(165deg,rgba(107,84,132,.20),var(--surface) 55%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 20px;box-shadow:0 12px 30px rgba(0,0,0,.26);
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .testimonial:hover{transform:translateY(-3px);border-color:var(--line-gold);box-shadow:0 20px 40px rgba(0,0,0,.36)}
+  .testimonial::before{
+    content:"\201C";position:absolute;top:2px;left:16px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:3.4rem;line-height:1;
+    color:rgba(178,147,89,.5);
+  }
+  .testimonial blockquote{margin:0}
+  .testimonial p{
+    margin:14px 0 0;color:var(--ink-dim);font-size:.99rem;line-height:1.62;
+  }
+  .testimonial figcaption{
+    margin-top:16px;padding-top:13px;border-top:1px solid var(--line);
+    font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);
+  }
+
+  /* Citação curta no resultado do recomendador e na chamada final */
+  .r-proof{
+    margin:18px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--line-gold);
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:1.12rem;line-height:1.4;color:var(--ink-dim);
+  }
+  .r-proof span{
+    display:block;margin-top:4px;font-family:"Outfit",sans-serif;font-style:normal;
+    font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);
+  }
+  .contact-proof{
+    margin:6px auto 4px;max-width:520px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:1.18rem;line-height:1.45;color:var(--ink-dim);
+  }
+  .contact-proof span{
+    display:block;margin-top:6px;font-family:"Outfit",sans-serif;font-style:normal;
+    font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);
+  }
+
+  /* Microinterações: elevação e resposta ao toque */
+  .modality,.method .m-item,.step,.funnel,.contact-box{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .modality:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.32)}
+  .method .m-item:hover,.step:hover{transform:translateY(-2px);border-color:var(--line-gold);box-shadow:0 16px 34px rgba(0,0,0,.32)}
+  .btn:active,.chip:active,.opt:active{transform:scale(.98)}
+  .chip{transition:border-color .18s ease,background .18s ease,transform .15s ease}
+  .chip:hover{background:rgba(238,229,215,.05)}
+
+  /* Títulos e blocos entrando em fade ao rolar (só com JS; sem JS, tudo visível) */
+  html.reveal-init .reveal{opacity:0;transform:translateY(18px)}
+  html.reveal-init .reveal.in{
+    opacity:1;transform:none;
+    transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1);
+  }
+  @media (prefers-reduced-motion: reduce){
+    html.reveal-init .reveal{opacity:1;transform:none}
+    .hero-proof .hp-fade{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -679,6 +814,20 @@
             <a class="btn btn-ghost" href="#como-funciona">Conhecer o trabalho <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
+        <div class="hero-proof" id="heroProof">
+          <blockquote>
+            <span class="hp-fade" id="hpFade">
+              <span class="hp-quote" id="hpQuote">&ldquo;Dá pra sentir que não foi feito de qualquer forma, mas com atenção real a cada pergunta.&rdquo;</span>
+              <span class="hp-who" id="hpWho">Consulente</span>
+            </span>
+          </blockquote>
+          <div class="hp-dots" role="group" aria-label="Depoimentos em destaque">
+            <button type="button" data-hp="0" aria-current="true" aria-label="Ver depoimento 1 de 4"><i></i></button>
+            <button type="button" data-hp="1" aria-current="false" aria-label="Ver depoimento 2 de 4"><i></i></button>
+            <button type="button" data-hp="2" aria-current="false" aria-label="Ver depoimento 3 de 4"><i></i></button>
+            <button type="button" data-hp="3" aria-current="false" aria-label="Ver depoimento 4 de 4"><i></i></button>
+          </div>
+        </div>
         <p class="hero-meta"><span class="dot" aria-hidden="true"></span> Leituras por áudio ou ao vivo · Terça a sexta, 10h–16h · a partir de R$ 97</p>
         <p class="hero-recommender"><a href="#descobrir" data-open-funnel>Não sabe qual leitura escolher? Vamos encontrar um caminho <span aria-hidden="true">↗</span></a></p>
       </div>
@@ -686,24 +835,24 @@
     </div>
   </header>
 
-  <div class="divider" aria-hidden="true"><span></span></div>
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
   <!-- ============ NÍVEL 2 · ESCOLHA: MODALIDADES SOB DEMANDA ============ -->
   <section id="modalidades">
-    <h2>Leituras e valores</h2>
+    <h2 class="reveal">Leituras e valores</h2>
     <p class="sec-sub">Seis formatos, de uma pergunta específica ao acompanhamento mensal. Abra somente a modalidade que interessa para ver indicação, entregáveis e preço.</p>
     <div class="modality-list" id="cardsGrid"></div>
     <p class="grid-note">Não sabe qual escolher? <a href="#descobrir" data-open-funnel>Vamos encontrar um caminho ↗</a></p>
   </section>
 
-  <div class="divider" aria-hidden="true"><span></span></div>
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
   <!-- ============ NÍVEL 2 · ESCOLHA: RECOMENDADOR OPCIONAL ============ -->
   <section id="descobrir" aria-labelledby="descobrir-title">
     <div class="col" style="max-width:780px">
       <div class="recommender-intro">
         <div>
-          <h2 id="descobrir-title">Não sabe qual leitura escolher?</h2>
+          <h2 id="descobrir-title" class="reveal">Não sabe qual leitura escolher?</h2>
           <p>Vamos encontrar um caminho em três perguntas rápidas. A indicação é um ponto de partida, não um compromisso.</p>
         </div>
         <button class="btn btn-ghost" type="button" id="funnelToggle" aria-expanded="false" aria-controls="funnelPanel">Descobrir minha leitura <span class="arr" aria-hidden="true">↗</span></button>
@@ -733,6 +882,7 @@
           <p class="r-desc" id="rDesc"></p>
           <p class="r-why-label">Por que esta indicação</p>
           <p class="r-why" id="rWhy"></p>
+          <p class="r-proof">&ldquo;Dá pra sentir que não foi feito de qualquer forma, mas com atenção real a cada pergunta, sempre respondendo com o máximo de detalhes possível.&rdquo;<span>Consulente</span></p>
           <div class="result-actions">
             <a class="btn btn-gold" id="rCta" href="#" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
@@ -747,11 +897,11 @@
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><span></span></div>
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
   <!-- ============ NÍVEL 3 · APROFUNDAMENTO: COMO FUNCIONA ============ -->
   <section id="como-funciona">
-    <h2>Como funciona</h2>
+    <h2 class="reveal">Como funciona</h2>
     <p class="sec-sub">O fundamento, o processo e o que acontece depois do primeiro contato, sem você precisar percorrer a página inteira para entender.</p>
     <div class="subsection">
     <h3 class="section-title">O que muda quando a leitura tem método</h3>
@@ -807,11 +957,54 @@
   </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><span></span></div>
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <p class="eyebrow reveal">Depoimentos</p>
+    <h2 id="depoimentos-title" class="reveal">Quem já fez uma leitura</h2>
+    <p class="sec-sub reveal">Palavras de consulentes, do jeito que chegaram depois da leitura.</p>
+    <div class="testimonials">
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Gostaria de expressar minha profunda gratidão pela nossa consulta de hoje, foi a primeira de muitas. Em um momento de tanta incerteza e decisões difíceis, a sua leitura foi como uma lanterna que clareou o meu caminho. Sua sensibilidade e a forma como as cartas foram interpretadas me trouxeram a paz e a segurança que eu precisava para agir, pois confirmou tudo aquilo que eu já tinha em mente.&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Eu amei a tiragem! Carlos, você é sensível, acolhedor... antes eu nunca senti confiança no cartomante e eu desistia. E desde a hora que vi o teu vídeo com a Gabriela no TikTok, bateu aquela sensação de 'é ele'. Você foi muito certeiro e muito específico. Abriu meus olhos, aliviou meu coração... obrigada pelo direcionamento e pelos esclarecimentos, vou te indicar bastante por aqui.&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Olha, com o coração aberto eu posso te dizer que de todas as pessoas que eu fiz leituras, e já fiz com mais de uma pessoa, nenhum foi tão assertivo quanto você, tão certeiro nas palavras... era como se você já nos conhecesse. Eu realmente fiquei sem palavras, você disse tudo que eu precisava e que no fundo já sabia!&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Adorei a tiragem, achei perfeita. Muito obrigada pelo zelo e pelo cuidado com as palavras. Dá pra sentir que não foi feito de qualquer forma, mas com atenção real a cada pergunta, sempre respondendo com o máximo de detalhes possível.&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Eu queria te agradecer pela tiragem, foi extremamente certeiro em tudo, tirou um peso enorme que eu estava carregando, e me deu muita direção para meus próximos passos, em todos os sentidos da minha vida! Obrigada de verdade pela excelente explicação, pelo acolhimento e empatia com cada pergunta!&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Eu até agora estou impactada com a qualidade do teu trabalho, uma pessoa clara, que fala com autoridade sobre o que as cartas têm a nos repassar, foi um divisor de águas... me deu tanta clareza e confiança, seu trabalho é maravilhoso.&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Achei você uma pessoa maravilhosa, educadíssimo, atencioso antes e depois do processo de leitura. Muito assertivo, demonstrando mesmo conhecimento profundo na leitura que está fazendo... dá para ver e sentir seu amor pelo que faz. Uma leitura completa! Eu amei! Muito obrigada e me tornei cliente! Vou indicar para todas as minhas amigas!&rdquo;</p></blockquote>
+        <figcaption>Consulente</figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <blockquote><p>&ldquo;Terminei de ouvir aqui, e tudo faz total sentido, um pouco chocada inclusive. Amei muito, muito obrigada e com certeza farei mais vezes... Todas as respostas fazem total sentido com meu momento de vida.&rdquo;</p></blockquote>
+        <figcaption>Mayara</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
   <!-- ============ NÍVEL 3 · APROFUNDAMENTO: SOBRE CARLOS ============ -->
   <section id="sobre">
-    <h2>Quem lê as suas cartas</h2>
+    <h2 class="reveal">Quem lê as suas cartas</h2>
     <div class="about">
       <div class="about-text">
         <p>Sou <strong>Carlos Oliveira</strong>. Estudo e pratico Tarot de Waite e Petit Lenormand há cerca de oito anos. Nesse tempo, aprendi que uma boa leitura depende tanto das cartas quanto da pergunta que se faz a elas.</p>
@@ -822,7 +1015,7 @@
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><span></span></div>
+  <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
   <!-- ============ CONTATO ============ -->
   <section id="contato">
@@ -831,6 +1024,7 @@
         <h2>Se ficou alguma dúvida, me chama</h2>
         <p class="contact-text">Você não precisa chegar com a pergunta perfeita nem com a modalidade escolhida. Me conte, em poucas linhas, o que está acontecendo e o que você gostaria de entender. Eu respondo e, se fizer sentido, a gente combina a leitura.</p>
         <p class="contact-text">Atendimento de terça a sexta, das 10h às 16h. Fora desse horário, deixe a mensagem que eu respondo no próximo dia de atendimento.</p>
+        <p class="contact-proof">&ldquo;Tirou um peso enorme que eu estava carregando, e me deu muita direção para meus próximos passos, em todos os sentidos da minha vida!&rdquo;<span>Consulente</span></p>
         <div class="contact-actions">
           <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20conversar%20sobre%20uma%20leitura." target="_blank" rel="noopener">Conversar com Carlos <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Agendar uma leitura <span class="arr" aria-hidden="true">→</span></a>
@@ -1206,6 +1400,78 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* Modernização: linha de prova rotativa e fade ao rolar (aprimoramento progressivo) */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ----- Prova rotativa da primeira tela ----- */
+  var QUOTES = [
+    {q:"\u201CD\u00E1 pra sentir que n\u00E3o foi feito de qualquer forma, mas com aten\u00E7\u00E3o real a cada pergunta.\u201D", w:"Consulente"},
+    {q:"\u201CNenhum foi t\u00E3o assertivo quanto voc\u00EA... era como se voc\u00EA j\u00E1 nos conhecesse.\u201D", w:"Consulente"},
+    {q:"\u201CA sua leitura foi como uma lanterna que clareou o meu caminho.\u201D", w:"Consulente"},
+    {q:"\u201CTudo faz total sentido... Todas as respostas fazem total sentido com meu momento de vida.\u201D", w:"Mayara"}
+  ];
+  var proof = document.getElementById("heroProof");
+  var fade = document.getElementById("hpFade");
+  var quoteEl = document.getElementById("hpQuote");
+  var whoEl = document.getElementById("hpWho");
+  if(proof && fade && quoteEl && whoEl){
+    var dots = proof.querySelectorAll("[data-hp]");
+    var idx = 0, timer = null, stopped = false;
+    function show(i){
+      idx = i;
+      quoteEl.textContent = QUOTES[i].q;
+      whoEl.textContent = QUOTES[i].w;
+      dots.forEach(function(d, j){ d.setAttribute("aria-current", j === i ? "true" : "false"); });
+    }
+    function advance(){
+      fade.classList.add("hp-out");
+      setTimeout(function(){
+        show((idx + 1) % QUOTES.length);
+        fade.classList.remove("hp-out");
+      }, 460);
+    }
+    function start(){
+      if(reduce || stopped || timer) return;
+      timer = setInterval(advance, 5200);
+    }
+    function pause(){
+      if(timer){ clearInterval(timer); timer = null; }
+    }
+    dots.forEach(function(d){
+      d.addEventListener("click", function(){
+        stopped = true; pause();
+        show(parseInt(d.getAttribute("data-hp"), 10) || 0);
+      });
+    });
+    proof.addEventListener("pointerenter", pause);
+    proof.addEventListener("pointerleave", start);
+    proof.addEventListener("focusin", pause);
+    proof.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden) pause(); else start();
+    });
+    start();
+  }
+
+  /* ----- Fade ao rolar (IntersectionObserver) ----- */
+  var items = document.querySelectorAll(".reveal");
+  if(reduce || !("IntersectionObserver" in window) || !items.length) return;
+  document.documentElement.classList.add("reveal-init");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  items.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
