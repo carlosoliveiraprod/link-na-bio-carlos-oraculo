@@ -1,0 +1,4 @@
+{
+  "buildCommand": "base64 -d og-image.jpg.b64 > og-image.jpg",
+  "outputDirectory": "."
+}
