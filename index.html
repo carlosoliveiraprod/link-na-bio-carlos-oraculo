@@ -1491,7 +1491,7 @@
     },
     {
       id:"mesas", tag:"Um tema em profundidade", nome:"Mesas Temáticas",
-      desc:"Para abrir um assunto inteiro, sem tratar cada pergunta como se ela existisse sozinha. A leitura é organizada em sete perguntas sobre o mesmo tema, para você enxergar relações, repetições e pontos que uma resposta rápida não alcança.",
+      desc:"Três mesas, um tema por vez, aberto em sete perguntas. Na Mesa do Amor, relacionamento, afeto, desejo e as mágoas que ainda pesam. Na Mesa do Ouro, finanças, emprego, projetos e as forças em jogo no caminho material. Na Mesa da Alma, espiritualidade e as questões da vida num sentido mais amplo. A leitura organiza o assunto para você enxergar relações, repetições e pontos que uma resposta rápida não alcança.",
       itens:["7 perguntas sobre o mesmo tema","Áudio de até 40 minutos","PDF com a síntese da leitura"],
       from:false, preco:"R$ 390", per:"",
       cta:"Agendar Mesas Temáticas",
@@ -1659,7 +1659,7 @@
     var tema = TEMA_LABEL[state.tema];
     if(m.id === "lanterna") return "Você trouxe uma questão sobre " + tema + " e quer olhar um ponto específico. A Lanterna concentra a leitura nessa pergunta, em um áudio de 10 a 15 minutos, sem abrir assuntos que você não pediu para abrir.";
     if(m.id === "encruzilhada") return "Você está diante de uma escolha e quer comparar os caminhos antes de decidir. A Encruzilhada examina o que cada rota mostra, pede e cobra, para a decisão continuar sendo sua, mas com mais elementos na mesa.";
-    if(m.id === "mesas") return "Você quer tratar " + tema + " com mais profundidade. Nas Mesas Temáticas, a questão é aberta em sete perguntas, com áudio de até 40 minutos e uma síntese em PDF para você revisitar depois.";
+    if(m.id === "mesas"){ var mesa = state.tema === "amor" ? "Mesa do Amor" : state.tema === "caminhos" ? "Mesa do Ouro" : "Mesa da Alma"; return "Você quer tratar " + tema + " com mais profundidade. Na " + mesa + ", a questão é aberta em sete perguntas, com áudio de até 40 minutos e uma síntese em PDF para você revisitar depois."; }
     if(m.id === "portal") return "Você prefere conversar durante a leitura. No Grande Portal, temos 1h30 ao vivo para abrir a questão, fazer perguntas e aprofundar o que aparecer, sem ficar preso a um roteiro fechado.";
     if(m.id === "roda") return "Você quer enxergar o período inteiro, não apenas o momento atual. A Roda do Ano organiza os próximos 12 meses em um mapa de tendências e pontos de atenção.";
     return "Você prefere acompanhamento a uma leitura isolada. Na Bússola Mensal, todo mês você recebe um áudio sobre o seu momento e pode trazer uma pergunta do ciclo.";
