@@ -72,7 +72,7 @@
   .topnav-inner{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.35rem;text-decoration:none}
   .brand em{font-style:italic;color:var(--gold-soft)}
-  .topnav-links{display:flex;gap:20px;font-size:.95rem}
+  .topnav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px;font-size:.95rem;line-height:1.4}
   .topnav-links a{color:var(--ink-dim);text-decoration:none}
   .topnav-links a:hover{color:var(--gold-soft)}
   header{padding:56px 0 8px;text-align:center}
@@ -113,7 +113,7 @@
   footer .f-symbol{width:26px;height:36px;margin:0 auto 10px;display:block;opacity:.8}
   footer p{margin:2px 0}
   footer a{color:var(--gold-soft);text-decoration:none}
-  @media (max-width:560px){.topnav-links{gap:14px;font-size:.9rem}header{padding-top:40px}}
+  @media (max-width:560px){.topnav-inner{flex-direction:column;justify-content:center;text-align:center}.topnav-links{justify-content:center;gap:4px 16px;font-size:.92rem}header{padding-top:40px}}
 </style>
 </head>
 <body>
@@ -121,9 +121,12 @@
   <div class="topnav-inner">
     <a class="brand" href="/">Carlos <em>Oráculo</em></a>
     <div class="topnav-links">
-      <a href="/blog/">Blog</a>
+      <a href="/">Início</a>
+      <a href="/comece-por-aqui/">Comece por aqui</a>
       <a href="/#modalidades">Leituras</a>
-      <a href="/#contato">Contato</a>
+      <a href="/blog/">Biblioteca</a>
+      <a href="/#carta">A Carta</a>
+      <a href="/#sobre">Sobre</a>
     </div>
   </div>
 </nav>
@@ -223,7 +226,7 @@
     </svg>
     <p>Carlos Oráculo · Tarot de Waite e Petit Lenormand</p>
     <p>Cartomancia com fundamento. Espiritualidade com responsabilidade. Interpretação com método.</p>
-    <p><a href="/blog/">← Todos os artigos</a></p>
+    <p><a href="/blog/">← Biblioteca — todos os artigos</a></p>
   </footer>
 </main>
 <script src="/assets/mensuracao.js" defer></script>

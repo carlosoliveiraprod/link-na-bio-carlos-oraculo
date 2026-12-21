@@ -393,6 +393,23 @@
     .topnav-links a:last-child{border-bottom:none}
   }
   section{scroll-margin-top:64px}
+  /* ---------- Faixa viva da casa (hub, Fase 1) ---------- */
+  .casa-viva{padding-top:40px}
+  .casa-viva-head{max-width:640px;margin:0 auto 22px;text-align:center}
+  .casa-viva-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.8rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 10px}
+  .casa-viva-head p{color:var(--ink-dim);margin:0;line-height:1.65}
+  .casa-viva-grid{display:grid;gap:16px}
+  @media (min-width:820px){.casa-viva-grid{grid-template-columns:repeat(3,1fr)}}
+  .casa-card{border:1px solid var(--line);border-radius:18px;background:rgba(39,33,43,.55);padding:24px 24px 22px;display:flex;flex-direction:column;transition:border-color .15s ease}
+  .casa-card:hover{border-color:var(--line-gold)}
+  .casa-card .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--gold-soft);font-weight:600;margin:0 0 10px}
+  .casa-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.2;margin:0 0 10px}
+  .casa-card p{color:var(--ink-dim);line-height:1.65;margin:0 0 16px}
+  .casa-card a{margin-top:auto;color:var(--gold-soft);text-decoration:none;font-weight:600}
+  .casa-card a:hover{text-decoration:underline}
+  .footer-map{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:18px auto 6px;max-width:680px}
+  .footer-map a{color:var(--ink-dim);text-decoration:none;padding:4px 0}
+  .footer-map a:hover{color:var(--gold-soft)}
   .eyebrow{
     margin:0 0 12px; font-size:.8rem; font-weight:600; letter-spacing:.18em;
     text-transform:uppercase; color:var(--gold-soft);
@@ -1449,10 +1466,11 @@
     <a class="topnav-brand" href="#topo">Carlos <em>Oráculo</em></a>
     <div class="topnav-links" id="topnav-links">
       <a href="#topo">Início</a>
-      <a href="#modalidades">Leituras e valores</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#sobre">Sobre Carlos</a>
-      <a href="#contato">Contato</a>
+      <a href="/comece-por-aqui/">Comece por aqui</a>
+      <a href="#modalidades">Leituras</a>
+      <a href="/blog/">Biblioteca</a>
+      <a href="#carta">A Carta</a>
+      <a href="#sobre">Sobre</a>
     </div>
     <a class="cta" href="#solicitar" data-solicitar>Agendar ↗</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav-links" aria-label="Abrir menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
@@ -1506,6 +1524,36 @@
 
   <div class="divider" aria-hidden="true"><svg class="div-symbol" viewBox="0 0 48 64" fill="none" aria-hidden="true" focusable="false"><path d="M39 9 A25 25 0 1 0 39 55" stroke="#B29359" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="4" x2="28" y2="60" stroke="#CDB27E" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="9" r="3.4" fill="#CDB27E"/><circle cx="39" cy="55" r="3.4" fill="#CDB27E"/></svg></div>
 
+
+
+  <!-- ============ FAIXA VIVA DA CASA (hub) ============ -->
+  <section class="casa-viva" aria-labelledby="casa-viva-title">
+    <div class="casa-viva-head">
+      <p class="eyebrow">A casa</p>
+      <h2 id="casa-viva-title">Ler, entender, consultar</h2>
+      <p>Quem já sabe o que quer, solicita direto. Quem chegou agora, pode ler com calma antes de decidir qualquer coisa.</p>
+    </div>
+    <div class="casa-viva-grid">
+      <article class="casa-card">
+        <p class="kicker">Biblioteca · leitura recente</p>
+        <h3>O que é uma leitura de tarô?</h3>
+        <p>Uma leitura não é a carta falando sozinha: é uma pergunta bem feita encontrando um conjunto de símbolos, dentro de um contexto real.</p>
+        <a href="/blog/o-que-e-uma-leitura-de-taro/">Ler o artigo <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="casa-card">
+        <p class="kicker">A Carta do Limiar</p>
+        <h3>Uma carta a cada quinze dias</h3>
+        <p>Às terças, uma conversa curta sobre tarô, Lenormand e o trabalho de interpretar com método. Sem medo, sem sentença, sem promessa fácil.</p>
+        <a href="#carta">Assinar a Carta <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="casa-card">
+        <p class="kicker">Comece por aqui</p>
+        <h3>Chegou agora?</h3>
+        <p>Uma sequência curta para entender como a leitura funciona, qual baralho faz o quê e como escolher um formato, antes de consultar.</p>
+        <a href="/comece-por-aqui/">Começar por aqui <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
 
   <!-- ============ SESSÃO-ASSINATURA: O GRANDE PORTAL ============ -->
   <section id="grande-portal" class="portal-block" aria-labelledby="grande-portal-title">
@@ -1804,7 +1852,7 @@
   </section>
 
   <!-- A Carta do Limiar — inscrição na newsletter (Brevo) -->
-  <section class="newsletter" aria-labelledby="newsletter-title">
+  <section class="newsletter" id="carta" aria-labelledby="newsletter-title">
     <style>
       .newsletter{box-sizing:border-box;margin:44px auto 8px;max-width:760px;border:1px solid rgba(178,147,89,.45);border-radius:18px;padding:28px;background:rgba(39,33,43,.55);text-align:center;color:#EEE5D7}
       .newsletter h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.6rem,4.5vw,2.1rem);margin:0 0 10px}
@@ -1842,7 +1890,16 @@
     </svg>
     <p>Carlos Oráculo · Tarot de Waite e Petit Lenormand</p>
     <p>Cartomancia com fundamento. Espiritualidade com responsabilidade. Interpretação com método.</p>
-    <p style="margin-top:10px"><a href="/blog/" style="color:var(--gold-soft);text-decoration:none">Blog — textos sobre método, tarô e Lenormand →</a></p>
+    <nav class="footer-map" aria-label="Mapa do site">
+      <a href="#topo">Início</a>
+      <a href="/comece-por-aqui/">Comece por aqui</a>
+      <a href="#modalidades">Leituras</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="/blog/">Biblioteca</a>
+      <a href="#carta">A Carta</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
     <p style="margin-top:8px"><a href="/privacidade/" style="color:var(--ink-mute);text-decoration:none">Política de Privacidade</a> · <a href="/termos/" style="color:var(--ink-mute);text-decoration:none">Termos de Uso</a></p>
   </footer>
 </main>
