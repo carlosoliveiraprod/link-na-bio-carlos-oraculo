@@ -1081,6 +1081,77 @@
     .faq-item .faq-body{padding:0 20px 22px}
   }
 
+
+  /* ---------- Solicitação de agendamento ---------- */
+  dialog.solicitar{
+    border:1px solid var(--line-gold); border-radius:22px; padding:0;
+    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    color:var(--ink); width:min(560px, calc(100vw - 32px));
+    max-height:calc(100dvh - 40px); overflow:auto; box-shadow:var(--shadow);
+  }
+  dialog.solicitar::backdrop{background:rgba(10,7,14,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px)}
+  .solicitar-inner{padding:28px 26px 24px}
+  .solicitar-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
+  .solicitar-head h2{margin:0 0 6px}
+  .solicitar-close{
+    flex:none; width:44px; height:44px; border-radius:50%; cursor:pointer;
+    background:rgba(238,229,215,.04); border:1px solid var(--line); color:var(--ink);
+    font-size:1.15rem; line-height:1; font-family:inherit;
+  }
+  .solicitar-close:hover{border-color:var(--line-gold)}
+  .solicitar-intro{color:var(--ink-dim); margin:0 0 20px}
+  .solicitar form{display:grid; gap:16px}
+  .campo{display:grid; gap:7px}
+  .campo label, .campo legend{font-weight:600; font-size:.95rem; color:var(--ink)}
+  .campo .opcional{font-weight:300; color:var(--ink-mute); font-size:.85rem}
+  .campo input[type="text"], .campo select, .campo textarea{
+    width:100%; min-height:52px; padding:12px 14px; border-radius:12px;
+    background:rgba(18,14,23,.55); border:1px solid var(--line); color:var(--ink);
+    font-family:inherit; font-size:16px; font-weight:300; line-height:1.4;
+  }
+  .campo textarea{min-height:0; resize:vertical}
+  .campo select{appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CDB27E' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; background-size:18px; padding-right:42px;
+  }
+  .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px; border-color:var(--gold);
+  }
+  .campo [aria-invalid="true"]{border-color:#D98A7E}
+  .campo .dica{color:var(--ink-mute); font-size:.87rem; margin:0}
+  fieldset.campo{border:0; padding:0; margin:0}
+  .campo-duplo{display:grid; gap:12px}
+  @media (min-width:480px){ .campo-duplo{grid-template-columns:1fr 1fr} }
+  .urgencia-opcoes{display:flex; gap:10px}
+  .urgencia-opcoes label{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:52px; padding:10px 14px; border-radius:12px; cursor:pointer;
+    border:1px solid var(--line); background:rgba(18,14,23,.55); font-weight:500;
+  }
+  .urgencia-opcoes input{accent-color:var(--gold); width:18px; height:18px; margin:0}
+  .urgencia-opcoes label:has(input:checked){border-color:var(--gold); background:rgba(178,147,89,.14)}
+  .urgencia-opcoes label:has(input:focus-visible){outline:2px solid var(--gold); outline-offset:2px}
+  .solicitar-erros{
+    border:1px solid rgba(217,138,126,.55); border-radius:12px; padding:12px 16px;
+    background:rgba(217,138,126,.08); color:#F0C9C2; font-size:.93rem;
+  }
+  .solicitar-erros p{margin:0 0 4px; font-weight:600}
+  .solicitar-erros ul{margin:0; padding-left:18px}
+  .solicitar-sigilo{color:var(--ink-mute); font-size:.9rem; margin:0}
+  .solicitar-sigilo b{color:var(--gold-soft); font-weight:600}
+  .solicitar-acoes{display:grid; gap:10px}
+  .solicitar-acoes .btn{width:100%; min-height:54px}
+  .solicitar-nota{color:var(--ink-mute); font-size:.88rem; margin:0; text-align:center}
+  .solicitar-ok{
+    border:1px solid var(--line-gold); border-radius:12px; padding:12px 16px;
+    background:rgba(178,147,89,.1); font-size:.93rem; color:var(--ink-dim);
+  }
+  .solicitar-ok a{color:var(--gold-soft); font-weight:600}
+  @media (max-width:560px){ .solicitar-inner{padding:24px 18px 20px} }
+  .modality-actions .btn-ghost{padding-left:18px; padding-right:18px}
+  .portal-direct{margin:12px 0 0; font-size:.92rem; color:var(--ink-mute)}
+  .portal-direct a{color:var(--gold-soft); font-weight:600; text-decoration:none}
+  .portal-direct a:hover{text-decoration:underline}
 </style>
 <script type="application/ld+json">
 {
@@ -1383,7 +1454,7 @@
       <a href="#sobre">Sobre Carlos</a>
       <a href="#contato">Contato</a>
     </div>
-    <a class="cta" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura." target="_blank" rel="noopener">Agendar ↗</a>
+    <a class="cta" href="#solicitar" data-solicitar>Agendar ↗</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav-links" aria-label="Abrir menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
 </nav>
@@ -1405,10 +1476,10 @@
         <p class="hero-brief">Há cerca de oito anos estudo e pratico a leitura de cartas. Mostro o que elas indicam, como cheguei a essa leitura e o que merece atenção antes de você decidir.</p>
         <p class="signature">Cartomancia com fundamento. Espiritualidade com responsabilidade. Interpretação com método.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> Agendar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#solicitar" data-solicitar>Solicitar agendamento <span class="arr" aria-hidden="true">→</span></a>
           <div class="hero-actions-secondary">
             <a class="btn btn-ghost" href="#modalidades">Ver modalidades e valores <span class="arr" aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="#como-funciona">Conhecer o trabalho <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">WhatsApp direto <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-proof" id="heroProof">
@@ -1480,7 +1551,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Por videochamada, de onde você estiver, ou presencialmente em Teresópolis, RJ</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Horário de atendimento: terça a sexta, 10h–16h</span></li>
           </ul>
-          <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20site%20e%20quero%20agendar%20O%20Grande%20Portal%20(R%24%20690%2C%201h30%20ao%20vivo).%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Agendar O Grande Portal <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#solicitar" data-solicitar="portal">Agendar O Grande Portal <span class="arr" aria-hidden="true">→</span></a>
+          <p class="portal-direct">Prefere falar antes de solicitar? <a href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Chamar no WhatsApp ↗</a></p>
           <p class="portal-agenda"><b>Minha agenda é individual e a janela é curta:</b> atendo de terça a sexta, das 10h às 16h, uma pessoa por vez. Se esse é o seu momento, vale chamar para verificar os próximos horários.</p>
           <p class="portal-note">Pagamento por Pix, débito ou crédito parcelado. A sessão acontece no horário que a gente marcar, terça a sexta, das 10h às 16h. Se precisar reagendar, sem custo com 1 dia útil de aviso.</p>
         </aside>
@@ -1535,9 +1607,9 @@
           <p class="r-why" id="rWhy"></p>
           <p class="r-proof">&ldquo;Dá pra sentir que não foi feito de qualquer forma, mas com atenção real a cada pergunta, sempre respondendo com o máximo de detalhes possível.&rdquo;<span>Consulente</span></p>
           <div class="result-actions">
-            <a class="btn btn-gold" id="rCta" href="#" target="_blank" rel="noopener">
+            <a class="btn btn-gold" id="rCta" href="#solicitar" data-solicitar>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-              Agendar esta leitura <span class="arr" aria-hidden="true">→</span>
+              Solicitar esta leitura <span class="arr" aria-hidden="true">→</span>
             </a>
             <a class="btn btn-ghost" href="#modalidades">Ver as outras modalidades</a>
           </div>
@@ -1700,7 +1772,7 @@
         <p class="contact-text"><strong>Sigilo:</strong> o que você compartilha na leitura fica entre nós.</p>
         <p class="contact-proof">&ldquo;Tirou um peso enorme que eu estava carregando, e me deu muita direção para meus próximos passos, em todos os sentidos da minha vida!&rdquo;<span>Consulente</span></p>
         <div class="contact-actions">
-          <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20conversar%20sobre%20uma%20leitura." target="_blank" rel="noopener">Conversar com Carlos <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#solicitar" data-solicitar>Solicitar agendamento <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Agendar uma leitura <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20consultar%20uma%20modalidade." target="_blank" rel="noopener">Consultar uma modalidade <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20fiquei%20com%20uma%20d%C3%BAvida%20antes%20de%20contratar." target="_blank" rel="noopener">Tirar uma dúvida antes de contratar <span class="arr" aria-hidden="true">→</span></a>
@@ -1743,6 +1815,101 @@
   </footer>
 </main>
 
+
+<!-- ============ SOLICITAÇÃO DE AGENDAMENTO ============ -->
+<dialog class="solicitar" id="solicitar" aria-labelledby="solicitar-title">
+  <div class="solicitar-inner">
+    <div class="solicitar-head">
+      <h2 id="solicitar-title">Solicitar agendamento</h2>
+      <button class="solicitar-close" type="button" data-fechar-solicitar aria-label="Fechar formulário">✕</button>
+    </div>
+    <p class="solicitar-intro">Preencha em menos de um minuto. Ao enviar, o WhatsApp abre com a mensagem pronta e você só confirma. Eu respondo pessoalmente, confirmamos o horário e o pagamento, e só então o agendamento existe.</p>
+    <form id="solicitarForm" novalidate>
+      <div class="solicitar-erros" id="solicitarErros" role="alert" hidden></div>
+      <div class="campo">
+        <label for="solNome">Seu nome</label>
+        <input type="text" id="solNome" name="nome" autocomplete="name" maxlength="80" placeholder="Como você quer ser chamado(a)" required>
+      </div>
+      <div class="campo">
+        <label for="solModalidade">Modalidade</label>
+        <select id="solModalidade" name="modalidade" required>
+          <option value="">Escolha uma modalidade</option>
+          <option value="ainda-nao-sei" data-msg="Ainda não sei, quero uma indicação">Ainda não sei, quero uma indicação</option>
+          <option value="lanterna" data-msg="A Lanterna">A Lanterna — uma pergunta, em áudio</option>
+          <option value="encruzilhada" data-msg="A Encruzilhada">A Encruzilhada — comparar caminhos, em áudio</option>
+          <option value="mesas-amor" data-msg="Mesas Temáticas — Mesa do Amor">Mesas Temáticas — Mesa do Amor</option>
+          <option value="mesas-ouro" data-msg="Mesas Temáticas — Mesa do Ouro">Mesas Temáticas — Mesa do Ouro</option>
+          <option value="mesas-alma" data-msg="Mesas Temáticas — Mesa da Alma">Mesas Temáticas — Mesa da Alma</option>
+          <option value="portal" data-msg="O Grande Portal">O Grande Portal — 1h30 ao vivo comigo</option>
+          <option value="roda" data-msg="A Roda do Ano">A Roda do Ano — mapa dos próximos 12 meses</option>
+          <option value="bussola" data-msg="A Bússola Mensal">A Bússola Mensal — acompanhamento mensal</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="solTema">Tema em uma frase</label>
+        <textarea id="solTema" name="tema" rows="2" maxlength="240" placeholder="Ex.: Quero entender se vale insistir nessa relação ou encerrar o ciclo." required></textarea>
+        <p class="dica">Uma frase basta. O restante a gente conversa com calma.</p>
+      </div>
+      <div id="solHorario">
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="solDia">Preferência de dia</label>
+            <select id="solDia" name="dia">
+              <option value="">Sem preferência</option>
+              <option>Terça-feira</option>
+              <option>Quarta-feira</option>
+              <option>Quinta-feira</option>
+              <option>Sexta-feira</option>
+              <option value="primeiro horário disponível">Primeiro horário disponível</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="solHora">Preferência de horário</label>
+            <select id="solHora" name="hora"></select>
+          </div>
+        </div>
+        <p class="dica" style="color:var(--ink-mute);font-size:.87rem;margin:8px 0 0">Atendimento de terça a sexta, das 10h às 16h. É uma preferência: eu confirmo o horário com você no WhatsApp.</p>
+      </div>
+      <div id="solPrazo" hidden>
+        <div class="campo">
+          <label for="solAte">Preciso até quando</label>
+          <select id="solAte" name="ate">
+            <option value="">Sem pressa, no prazo normal (até 12 horas úteis)</option>
+            <option value="hoje, se possível">Hoje, se possível</option>
+            <option value="amanhã">Amanhã</option>
+            <option value="esta semana">Esta semana</option>
+          </select>
+        </div>
+        <fieldset class="campo" style="margin-top:16px">
+          <legend>É urgente?</legend>
+          <div class="urgencia-opcoes">
+            <label><input type="radio" name="urgencia" value="não" checked> Não</label>
+            <label><input type="radio" name="urgencia" value="sim"> Sim</label>
+          </div>
+          <p class="dica">Se for urgente, combinamos o adicional na conversa. Nenhum valor é cobrado pelo site.</p>
+        </fieldset>
+      </div>
+      <div class="campo">
+        <label for="solOrigem">Como chegou até aqui <span class="opcional">(opcional)</span></label>
+        <select id="solOrigem" name="origem">
+          <option value="">Prefiro não dizer</option>
+          <option>Instagram</option>
+          <option>Indicação</option>
+          <option>Google</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <p class="solicitar-sigilo"><b>Sigilo:</b> o que você escrever aqui vai só para a conversa comigo no WhatsApp. Nada fica guardado no site.</p>
+      <div class="solicitar-ok" id="solicitarOk" hidden></div>
+      <div class="solicitar-acoes">
+        <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost" type="button" data-fechar-solicitar>Voltar</button>
+      </div>
+      <p class="solicitar-nota">Sem reserva automática: o horário só existe depois da minha confirmação e do pagamento.</p>
+    </form>
+  </div>
+</dialog>
+
 <!-- ============ BARRA FIXA ============ -->
 <div class="sticky-bar">
   <div class="sticky-inner">
@@ -1750,7 +1917,7 @@
       <b>Sessões individuais, com sigilo</b>
       <span>Terça a sexta · 10h–16h</span>
     </div>
-    <a class="btn btn-gold" href="https://wa.me/5521966761022?text=Ol%C3%A1%2C%20Carlos!%20Vim%20pelo%20link%20na%20bio%20e%20quero%20agendar%20uma%20leitura." target="_blank" rel="noopener">Agendar <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn-gold" href="#solicitar" data-solicitar>Agendar <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -1833,8 +2000,9 @@
         '<p class="c-desc">' + m.desc + "</p>" +
         "<ul>" + itens + "</ul>" +
         '<div class="modality-actions"><span class="price-note">' + price + "</span>" +
-        '<a class="btn btn-gold" target="_blank" rel="noopener" href="' + waLink(m.wa) + '">' +
-          m.cta + ' <span class="arr" aria-hidden="true">→</span></a></div>' +
+        '<a class="btn btn-gold" href="#solicitar" data-solicitar="' + m.id + '">' +
+          m.cta + ' <span class="arr" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + waLink(m.wa) + '">WhatsApp direto</a></div>' +
       "</div>";
     grid.appendChild(item);
   });
@@ -1961,10 +2129,11 @@
     document.getElementById("rMeta").textContent = (m.from ? "a partir de " : "") + m.preco + m.per + " · " + m.itens[0];
     document.getElementById("rDesc").textContent = m.desc;
     document.getElementById("rWhy").innerHTML = whyText(m);
-    document.getElementById("rCta").href = waLink(
-      "Olá, Carlos! Vim pelo link na bio. Minha pergunta é sobre " + TEMA_MSG[state.tema] +
-      " e a indicação foi " + m.nome + " (" + (m.from ? "a partir de " : "") + m.preco + m.per + "). Quero saber os próximos horários."
-    );
+    var rCta = document.getElementById("rCta");
+    rCta.dataset.solicitar = (m.id === "mesas")
+      ? (state.tema === "amor" ? "mesas-amor" : state.tema === "caminhos" ? "mesas-ouro" : "mesas-alma")
+      : m.id;
+    rCta.dataset.tema = "Quero olhar para " + TEMA_MSG[state.tema] + ".";
     stepsBox.style.display = "none";
     resultBox.classList.add("show");
     document.getElementById("descobrir").scrollIntoView({behavior:(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block:"start"});
@@ -1986,6 +2155,155 @@
   });
   restartBtn.addEventListener("click", resetFunnel);
   document.getElementById("againBtn").addEventListener("click", resetFunnel);
+
+
+  /* ---------- Solicitação de agendamento ---------- */
+  function buildSolicitacaoMessage(d){
+    var linhas = [
+      "Olá, Carlos. Sou " + d.nome + " e quero solicitar um agendamento pelo site.",
+      "Modalidade: " + d.modalidade,
+      "Tema: " + d.tema
+    ];
+    if(d.preferencia) linhas.push("Preferência: " + d.preferencia);
+    if(d.urgencia) linhas.push("Urgência: " + d.urgencia);
+    if(d.origem) linhas.push("Cheguei por: " + d.origem);
+    return linhas.join("\n");
+  }
+
+  var solicitarDlg = document.getElementById("solicitar");
+  if(solicitarDlg){
+    var solForm = document.getElementById("solicitarForm");
+    var solNome = document.getElementById("solNome");
+    var solModalidade = document.getElementById("solModalidade");
+    var solTema = document.getElementById("solTema");
+    var solDia = document.getElementById("solDia");
+    var solHora = document.getElementById("solHora");
+    var solAte = document.getElementById("solAte");
+    var solOrigem = document.getElementById("solOrigem");
+    var solHorario = document.getElementById("solHorario");
+    var solPrazo = document.getElementById("solPrazo");
+    var solErros = document.getElementById("solicitarErros");
+    var solOk = document.getElementById("solicitarOk");
+    var ultimoGatilho = null;
+
+    function ehAoVivo(v){ return v === "portal" || v === "ainda-nao-sei" || v === ""; }
+
+    function montarHorarios(){
+      var atual = solHora.value;
+      var ultimoInicio = solModalidade.value === "portal" ? 14.5 : 15.5;
+      solHora.innerHTML = '<option value="">Sem preferência</option>';
+      for(var h = 10; h <= ultimoInicio; h += 0.5){
+        var hora = Math.floor(h), min = (h % 1) ? "30" : "00";
+        var rotulo = hora + "h" + min;
+        var opt = document.createElement("option");
+        opt.value = rotulo; opt.textContent = rotulo;
+        solHora.appendChild(opt);
+      }
+      solHora.value = atual;
+      if(solHora.selectedIndex < 0) solHora.value = "";
+    }
+
+    function atualizarCampos(){
+      var aoVivo = ehAoVivo(solModalidade.value);
+      solHorario.hidden = !aoVivo;
+      solPrazo.hidden = aoVivo;
+      montarHorarios();
+    }
+    solModalidade.addEventListener("change", atualizarCampos);
+    atualizarCampos();
+
+    function abrirSolicitar(modalidade, tema, gatilho){
+      ultimoGatilho = gatilho || null;
+      if(modalidade && solModalidade.querySelector('option[value="' + modalidade + '"]')){
+        solModalidade.value = modalidade;
+      }
+      if(tema && !solTema.value.trim()) solTema.value = tema;
+      solErros.hidden = true; solOk.hidden = true;
+      atualizarCampos();
+      if(typeof solicitarDlg.showModal === "function"){
+        if(!solicitarDlg.open) solicitarDlg.showModal();
+      } else {
+        solicitarDlg.setAttribute("open", "");
+      }
+      var foco = solNome.value.trim() ? solModalidade : solNome;
+      window.setTimeout(function(){ foco.focus(); }, 50);
+    }
+
+    function fecharSolicitar(){
+      if(typeof solicitarDlg.close === "function" && solicitarDlg.open) solicitarDlg.close();
+      else solicitarDlg.removeAttribute("open");
+    }
+
+    document.addEventListener("click", function(ev){
+      var gatilho = ev.target.closest ? ev.target.closest("[data-solicitar]") : null;
+      if(gatilho){
+        ev.preventDefault();
+        abrirSolicitar(gatilho.dataset.solicitar || "", gatilho.dataset.tema || "", gatilho);
+        return;
+      }
+      if(ev.target.closest && ev.target.closest("[data-fechar-solicitar]")) fecharSolicitar();
+    });
+
+    solicitarDlg.addEventListener("click", function(ev){
+      if(ev.target === solicitarDlg){
+        var r = solicitarDlg.getBoundingClientRect();
+        if(ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom){
+          fecharSolicitar();
+        }
+      }
+    });
+    solicitarDlg.addEventListener("close", function(){
+      if(ultimoGatilho && ultimoGatilho.focus) ultimoGatilho.focus();
+    });
+
+    if(window.location.hash === "#solicitar") abrirSolicitar("", "", null);
+
+    solForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var erros = [];
+      [solNome, solModalidade, solTema].forEach(function(c){ c.removeAttribute("aria-invalid"); });
+      if(!solNome.value.trim()){ erros.push({campo:solNome, texto:"Diga seu nome, para eu saber como te chamar."}); }
+      if(!solModalidade.value){ erros.push({campo:solModalidade, texto:"Escolha uma modalidade, ou \u201Cainda não sei\u201D."}); }
+      if(!solTema.value.trim()){ erros.push({campo:solTema, texto:"Conte o tema em uma frase."}); }
+      if(erros.length){
+        erros.forEach(function(e){ e.campo.setAttribute("aria-invalid", "true"); });
+        solErros.innerHTML = "<p>Falta pouca coisa:</p><ul>" +
+          erros.map(function(e){ return "<li>" + e.texto + "</li>"; }).join("") + "</ul>";
+        solErros.hidden = false;
+        erros[0].campo.focus();
+        return;
+      }
+      solErros.hidden = true;
+
+      var opcao = solModalidade.options[solModalidade.selectedIndex];
+      var dados = {
+        nome: solNome.value.trim(),
+        modalidade: opcao.dataset.msg || opcao.textContent.trim(),
+        tema: solTema.value.trim(),
+        preferencia: "",
+        urgencia: "",
+        origem: solOrigem.value
+      };
+      if(ehAoVivo(solModalidade.value)){
+        var partes = [];
+        if(solDia.value) partes.push(solDia.value);
+        if(solHora.value) partes.push("às " + solHora.value);
+        dados.preferencia = partes.length ? partes.join(", ") : "sem preferência de dia e horário";
+      } else {
+        dados.preferencia = solAte.value
+          ? "preciso até " + solAte.value
+          : "sem pressa, no prazo normal (até 12 horas úteis)";
+        var urg = solForm.querySelector('input[name="urgencia"]:checked');
+        dados.urgencia = urg ? urg.value : "não";
+      }
+
+      var link = waLink(buildSolicitacaoMessage(dados));
+      solOk.innerHTML = "Abrindo o WhatsApp com a mensagem pronta. É só confirmar o envio por lá. " +
+        'Se não abrir, <a href="' + link + '" target="_blank" rel="noopener">toque aqui</a>.';
+      solOk.hidden = false;
+      window.open(link, "_blank", "noopener");
+    });
+  }
 
   /* ---------- Menu móvel (hambúrguer) ---------- */
   var topnav = document.querySelector(".topnav");
