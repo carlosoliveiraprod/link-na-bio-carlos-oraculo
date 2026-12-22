@@ -121,8 +121,7 @@
     if (form) form.addEventListener("submit", function () {
       var modality = document.getElementById("solModalidade");
       var name = document.getElementById("solNome");
-      var theme = document.getElementById("solTema");
-      if (modality && modality.value && name && name.value.trim() && theme && theme.value.trim()) {
+      if (modality && modality.value && name && name.value.trim()) {
         pushEvent("generate_lead", { lead_type: "solicitacao_whatsapp", service_name: clean(modality.value), lead_status: "mensagem_montada_nao_confirmada" });
       }
     }, true);
